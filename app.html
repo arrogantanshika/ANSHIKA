@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Progress Keeper</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo"></div>
+      <h1 class="title">Progress Keeper</h1>
+    </div>
+    <nav>
+      <button class="nav-btn" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="log">Log Session</button>
+      <button class="nav-btn" data-view="profile">Profile</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Profile -->
+    <section id="profile" class="card">
+      <h2>Profile</h2>
+      <label>Name <input id="name" class="input" /></label>
+      <label>Grade
+        <select id="grade" class="input">
+          <option>6-8</option>
+          <option selected>9-12</option>
+          <option>College</option>
+        </select>
+      </label>
+      <label>Days until exam <input id="daysToExam" type="number" class="input" /></label>
+      <button id="saveProfile" class="cta">Save Profile</button>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="card hidden">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div><strong>Points:</strong> <span id="points">0</span></div>
+        <div><strong>Streak:</strong> <span id="streak">0</span></div>
+        <div><strong>Minutes:</strong> <span id="minutes">0</span></div>
+        <div><strong>Days to Exam:</strong> <span id="countdown">—</span></div>
+      </div>
+      <div id="praise" class="praise">Welcome! Let’s start.</div>
+      <canvas id="lineChart"></canvas>
+      <canvas id="pieChart"></canvas>
+      <canvas id="stressChart"></canvas>
+    </section>
+
+    <!-- Log Session -->
+    <section id="log" class="card hidden">
+      <h2>Log Study Session</h2>
+      <label>Subject
+        <select id="subject" class="input">
+          <option>Math</option>
+          <option>Science</option>
+          <option>English</option>
+        </select>
+      </label>
+      <label>Minutes <input id="minutesInput" type="number" class="input" value="30" /></label>
+      <label>Stress (1–5) <input id="stressInput" type="range" min="1" max="5" value="3" /></label>
+      <button id="addSession" class="cta">Add Progress</button>
+      <div id="lastAdded" class="hint"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
